@@ -536,10 +536,7 @@
           </div>
         </header>
 
-        <div class="filter-row">
-          <div class="pill-scroll" id="categoryPills"></div>
-          <div class="pill-scroll" id="brandPills"></div>
-        </div>
+        <div class="pill-scroll" id="categoryPills"></div>
         <div class="pill-scroll" id="monthStrip"></div>
       </div>
     </div>
@@ -694,23 +691,9 @@
         catEl.querySelectorAll(".pill").forEach(btn => {
           btn.addEventListener("click", () => {
             state.category = btn.dataset.cat;
-            if (state.brand !== "all") {
-              const hasBrand = pool.some(r => r.category === state.category && r.brand === state.brand);
-              if (!hasBrand) state.brand = "all";
-            }
             renderAll();
             document.getElementById("mainScroller").scrollTop = 0;
           });
-        });
-
-        const brEl = document.getElementById("brandPills");
-        const allowedBrands = DATA.brands.filter(b => state.category !== "sneaker" || b.sneakersAllowed);
-        const brands = [{ id: "all", name: "All Brands", accent: null }, ...allowedBrands];
-        brEl.innerHTML = brands.map(b =>
-          `<button class="pill ${state.brand === b.id ? "active" : ""}" data-br="${b.id}">${b.accent ? `<span class="brand-dot" style="background:${b.accent}"></span>` : ""}${b.name}</button>`
-        ).join("");
-        brEl.querySelectorAll(".pill").forEach(btn => {
-          btn.addEventListener("click", () => { state.brand = btn.dataset.br; renderAll(); });
         });
       }
 
