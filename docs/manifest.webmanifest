@@ -1,7 +1,7 @@
 {
   "name": "Basketball Release Calendar",
   "short_name": "Hoops Drops",
-  "description": "Custom 12-month visual basketball sneaker & gear release calendar (Nike/Jordan, Li-Ning, NOCTA, Under Armour, UZIS, 野草赢, 准者, 左右力量).",
+  "description": "Custom 7-month rolling visual basketball sneaker & gear release calendar (Nike/Jordan, Li-Ning, NOCTA, Under Armour, UZIS, 野草赢, 准者, 左右力量).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
